@@ -1,0 +1,695 @@
+/* ============================================================
+   App Layout
+   ============================================================ */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-header {
+  background: #1e40af;
+  color: white;
+  height: 56px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.app-header-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.app-header h1 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Form panel (left) ── */
+.form-panel {
+  width: 440px;
+  min-width: 440px;
+  overflow-y: auto;
+  background: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+/* ── Preview panel (right) ── */
+.preview-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #dde3ed;
+}
+
+.preview-toolbar {
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.toolbar-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #94a3b8;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.preview-container {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding: 36px 32px;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* "Add Line Item" dashed button */
+.btn-add-item {
+  width: 100%;
+  padding: 9px;
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px dashed #93c5fd;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.15s;
+}
+
+.btn-add-item:hover {
+  background: #dbeafe;
+}
+
+/* × remove button on line items */
+.btn-icon-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #94a3b8;
+  font-size: 1.375rem;
+  line-height: 1;
+  padding: 0 4px;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.btn-icon-remove:hover {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+/* ============================================================
+   Validation Errors
+   ============================================================ */
+
+.error-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 320px;
+  text-align: right;
+}
+
+.error-item {
+  font-size: 0.75rem;
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   Invoice Form — Sections & Fields
+   ============================================================ */
+
+.invoice-form {
+  padding-bottom: 40px;
+}
+
+.form-section {
+  background: white;
+  margin: 14px;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #94a3b8;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.field {
+  margin-bottom: 12px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 5px;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.field-input,
+.field-textarea {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  color: #1e293b;
+  background: white;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field-input:focus,
+.field-textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* Read-only calculated field */
+.field-static {
+  padding: 8px 11px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+/* Two-column field layout */
+.field-row {
+  display: flex;
+  gap: 10px;
+}
+
+.field-row .field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Logo upload ── */
+.logo-upload {
+  margin-top: 2px;
+}
+
+.logo-btn {
+  width: 100%;
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.logo-btn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #2563eb;
+}
+
+.logo-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-preview img {
+  height: 48px;
+  max-width: 130px;
+  object-fit: contain;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 4px;
+  background: #f8fafc;
+}
+
+.logo-remove {
+  font-size: 0.8125rem;
+  color: #dc2626;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+/* ── Line Items ── */
+.line-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.line-item {
+  background: #f8fafc;
+  border: 1px solid #e9eef5;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.line-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.line-item-num {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Pricing totals summary (in form) ── */
+.totals-summary {
+  margin-top: 14px;
+  background: #f8fafc;
+  border: 1px solid #e9eef5;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.totals-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: #475569;
+  padding: 4px 0;
+}
+
+.totals-grand {
+  border-top: 1px solid #e2e8f0;
+  margin-top: 6px;
+  padding-top: 8px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: #1e293b;
+}
+
+/* ============================================================
+   Invoice Preview — A4 Document
+   ============================================================ */
+
+.invoice-page {
+  background: white;
+  width: 794px;          /* A4 at 96 dpi */
+  min-height: 1123px;
+  padding: 60px 64px 80px;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.18);
+  font-size: 13px;
+  color: #1e293b;
+  line-height: 1.55;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Header row */
+.inv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  gap: 24px;
+}
+
+.inv-business {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 300px;
+}
+
+.inv-logo {
+  max-height: 68px;
+  max-width: 190px;
+  object-fit: contain;
+}
+
+.inv-business-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.inv-address {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.65;
+}
+
+.inv-contact {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* "INVOICE" label + meta table */
+.inv-meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.inv-title {
+  font-size: 34px;
+  font-weight: 800;
+  color: #1e40af;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+  line-height: 1;
+}
+
+.inv-meta-table {
+  border-collapse: collapse;
+  margin-left: auto;
+}
+
+.inv-meta-table td {
+  padding: 3px 0 3px 20px;
+  font-size: 12.5px;
+  vertical-align: top;
+}
+
+.inv-meta-table td:first-child {
+  color: #94a3b8;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.inv-meta-table td:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+}
+
+/* Blue gradient divider */
+.inv-divider {
+  height: 3px;
+  background: linear-gradient(90deg, #1e40af 0%, #3b82f6 55%, #bfdbfe 100%);
+  border-radius: 2px;
+  margin-bottom: 28px;
+}
+
+/* Bill To */
+.inv-parties {
+  margin-bottom: 32px;
+}
+
+.inv-bill-to {
+  max-width: 300px;
+}
+
+.inv-section-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1e40af;
+  margin-bottom: 7px;
+}
+
+.inv-client-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+/* Line items table */
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+}
+
+.inv-table thead tr {
+  background: #1e40af;
+  color: white;
+}
+
+.inv-table th {
+  padding: 10px 14px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.inv-table th.col-qty,
+.inv-table th.col-price,
+.inv-table th.col-total {
+  text-align: right;
+}
+
+.inv-table td {
+  padding: 10px 14px;
+  font-size: 13px;
+  vertical-align: top;
+}
+
+.inv-table .row-even {
+  background: #ffffff;
+}
+
+.inv-table .row-odd {
+  background: #f8fafc;
+}
+
+.inv-table .text-right {
+  text-align: right;
+}
+
+.inv-placeholder {
+  color: #cbd5e1;
+  font-style: normal;
+}
+
+.col-desc  { width: 48%; }
+.col-qty   { width: 10%; }
+.col-price { width: 21%; }
+.col-total { width: 21%; }
+
+/* Totals block */
+.inv-totals-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 32px;
+}
+
+.inv-totals {
+  border-collapse: collapse;
+  min-width: 270px;
+}
+
+.inv-totals td {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.inv-totals td:first-child {
+  color: #94a3b8;
+  font-weight: 500;
+  padding-left: 0;
+}
+
+.inv-totals td:last-child {
+  text-align: right;
+  font-weight: 500;
+  color: #1e293b;
+  white-space: nowrap;
+}
+
+.grand-total-row td {
+  border-top: 2px solid #1e40af;
+  padding-top: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e40af !important;
+}
+
+/* Notes */
+.inv-notes {
+  margin-bottom: 28px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border-left: 3px solid #1e40af;
+}
+
+.inv-notes p {
+  font-size: 12px;
+  color: #475569;
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+
+/* Payment details */
+.inv-payment {
+  margin-bottom: 36px;
+}
+
+.inv-payment-table {
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.inv-payment-table td {
+  padding: 4px 32px 4px 0;
+  font-size: 12.5px;
+  vertical-align: top;
+}
+
+.inv-payment-table td:first-child {
+  color: #94a3b8;
+  font-weight: 500;
+  white-space: nowrap;
+  width: 150px;
+}
+
+.inv-payment-table td:last-child {
+  color: #1e293b;
+  font-weight: 500;
+}
+
+/* Footer */
+.inv-footer {
+  position: absolute;
+  bottom: 36px;
+  left: 64px;
+  right: 64px;
+  text-align: center;
+  font-size: 11px;
+  color: #cbd5e1;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 12px;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .form-panel {
+    width: 380px;
+    min-width: 380px;
+  }
+}
+
+@media (max-width: 820px) {
+  .app {
+    height: auto;
+    overflow: visible;
+  }
+
+  .app-body {
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .form-panel {
+    width: 100%;
+    min-width: 0;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-y: visible;
+  }
+
+  .preview-panel {
+    min-height: 680px;
+  }
+
+  .preview-container {
+    overflow-x: auto;
+    padding: 20px;
+  }
+}
