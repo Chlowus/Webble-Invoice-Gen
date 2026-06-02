@@ -42,7 +42,7 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <span className="app-header-icon">&#128196;</span>
-        <h1>Invoice Generator</h1>
+        <h1>Webble SA &mdash; Invoice Generator</h1>
       </header>
 
       <div className="app-body">

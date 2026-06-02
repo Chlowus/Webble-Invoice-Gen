@@ -1,4 +1,16 @@
 /* ============================================================
+   Brand tokens
+   ============================================================ */
+:root {
+  --primary:    #001d4a;
+  --secondary:  #3685B5;
+  --accent:     #DF2935;
+  --bg:         #EFF6FA;
+  --heading-font: 'Space Grotesk', sans-serif;
+  --body-font:    'DM Sans', sans-serif;
+}
+
+/* ============================================================
    App Layout
    ============================================================ */
 
@@ -7,17 +19,18 @@
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
+  font-family: var(--body-font);
 }
 
 .app-header {
-  background: #1e40af;
+  background: var(--primary);
   color: white;
-  height: 56px;
-  padding: 0 24px;
+  height: 60px;
+  padding: 0 28px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2);
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(0, 29, 74, 0.25);
   flex-shrink: 0;
   z-index: 10;
 }
@@ -28,6 +41,7 @@
 }
 
 .app-header h1 {
+  font-family: var(--heading-font);
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -44,8 +58,8 @@
   width: 440px;
   min-width: 440px;
   overflow-y: auto;
-  background: #f8fafc;
-  border-right: 1px solid #e2e8f0;
+  background: white;
+  border-right: 1px solid #d0e4f0;
   flex-shrink: 0;
 }
 
@@ -55,12 +69,12 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #dde3ed;
+  background: #d4e8f2;
 }
 
 .preview-toolbar {
   background: white;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #d0e4f0;
   padding: 10px 24px;
   display: flex;
   align-items: center;
@@ -70,11 +84,12 @@
 }
 
 .toolbar-label {
+  font-family: var(--heading-font);
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: #94a3b8;
+  color: var(--secondary);
 }
 
 .toolbar-right {
@@ -104,20 +119,21 @@
   padding: 9px 20px;
   border-radius: 8px;
   border: none;
+  font-family: var(--body-font);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: background 0.15s, opacity 0.15s;
   white-space: nowrap;
 }
 
 .btn-primary {
-  background: #2563eb;
+  background: var(--primary);
   color: white;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #1d4ed8;
+  background: var(--secondary);
 }
 
 .btn-primary:disabled {
@@ -129,19 +145,20 @@
 .btn-add-item {
   width: 100%;
   padding: 9px;
-  background: #eff6ff;
-  color: #2563eb;
-  border: 1px dashed #93c5fd;
+  background: #EFF6FA;
+  color: var(--secondary);
+  border: 1px dashed var(--secondary);
   border-radius: 8px;
+  font-family: var(--body-font);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   margin-top: 8px;
   transition: background 0.15s;
 }
 
 .btn-add-item:hover {
-  background: #dbeafe;
+  background: #d4e8f2;
 }
 
 /* × remove button on line items */
@@ -158,8 +175,8 @@
 }
 
 .btn-icon-remove:hover {
-  color: #dc2626;
-  background: #fee2e2;
+  color: var(--accent);
+  background: #fde8e9;
 }
 
 /* ============================================================
@@ -176,8 +193,8 @@
 
 .error-item {
   font-size: 0.75rem;
-  color: #dc2626;
-  background: #fee2e2;
+  color: var(--accent);
+  background: #fde8e9;
   padding: 2px 8px;
   border-radius: 4px;
 }
@@ -195,18 +212,19 @@
   margin: 14px;
   border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 3px rgba(0, 29, 74, 0.07), 0 1px 2px rgba(0, 29, 74, 0.04);
 }
 
 .section-title {
+  font-family: var(--heading-font);
   font-size: 0.6875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: #94a3b8;
+  color: var(--secondary);
   margin-bottom: 16px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #EFF6FA;
 }
 
 .field {
@@ -221,22 +239,23 @@
   display: block;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: #374151;
+  color: var(--primary);
   margin-bottom: 5px;
 }
 
 .required {
-  color: #ef4444;
+  color: var(--accent);
 }
 
 .field-input,
 .field-textarea {
   width: 100%;
   padding: 8px 11px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #c8dce9;
   border-radius: 7px;
+  font-family: var(--body-font);
   font-size: 0.875rem;
-  color: #1e293b;
+  color: var(--primary);
   background: white;
   outline: none;
   resize: vertical;
@@ -245,18 +264,18 @@
 
 .field-input:focus,
 .field-textarea:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(54, 133, 181, 0.15);
 }
 
 /* Read-only calculated field */
 .field-static {
   padding: 8px 11px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #EFF6FA;
+  border: 1px solid #c8dce9;
   border-radius: 7px;
   font-size: 0.875rem;
-  color: #64748b;
+  color: var(--secondary);
 }
 
 /* Two-column field layout */
@@ -278,8 +297,8 @@
 .logo-btn {
   width: 100%;
   padding: 10px;
-  background: #f8fafc;
-  border: 1px dashed #cbd5e1;
+  background: #EFF6FA;
+  border: 1px dashed #c8dce9;
   border-radius: 7px;
   font-size: 0.875rem;
   color: #64748b;
@@ -288,9 +307,9 @@
 }
 
 .logo-btn:hover {
-  background: #eff6ff;
-  border-color: #93c5fd;
-  color: #2563eb;
+  background: #d4e8f2;
+  border-color: var(--secondary);
+  color: var(--secondary);
 }
 
 .logo-preview {
@@ -303,15 +322,15 @@
   height: 48px;
   max-width: 130px;
   object-fit: contain;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #c8dce9;
   border-radius: 6px;
   padding: 4px;
-  background: #f8fafc;
+  background: #EFF6FA;
 }
 
 .logo-remove {
   font-size: 0.8125rem;
-  color: #dc2626;
+  color: var(--accent);
   background: none;
   border: none;
   cursor: pointer;
@@ -327,8 +346,8 @@
 }
 
 .line-item {
-  background: #f8fafc;
-  border: 1px solid #e9eef5;
+  background: #EFF6FA;
+  border: 1px solid #d0e4f0;
   border-radius: 8px;
   padding: 12px;
 }
@@ -341,9 +360,10 @@
 }
 
 .line-item-num {
+  font-family: var(--heading-font);
   font-size: 0.6875rem;
   font-weight: 700;
-  color: #94a3b8;
+  color: var(--secondary);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -351,8 +371,8 @@
 /* ── Pricing totals summary (in form) ── */
 .totals-summary {
   margin-top: 14px;
-  background: #f8fafc;
-  border: 1px solid #e9eef5;
+  background: #EFF6FA;
+  border: 1px solid #d0e4f0;
   border-radius: 8px;
   padding: 12px 16px;
 }
@@ -366,12 +386,12 @@
 }
 
 .totals-grand {
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #c8dce9;
   margin-top: 6px;
   padding-top: 8px;
   font-weight: 700;
   font-size: 0.9375rem;
-  color: #1e293b;
+  color: var(--primary);
 }
 
 /* ============================================================
@@ -383,7 +403,8 @@
   width: 794px;          /* A4 at 96 dpi */
   min-height: 1123px;
   padding: 60px 64px 80px;
-  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 4px 32px rgba(0, 29, 74, 0.18);
+  font-family: var(--body-font);
   font-size: 13px;
   color: #1e293b;
   line-height: 1.55;
@@ -414,21 +435,22 @@
 }
 
 .inv-business-name {
+  font-family: var(--heading-font);
   font-size: 17px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--primary);
   line-height: 1.25;
 }
 
 .inv-address {
   font-size: 12px;
-  color: #64748b;
+  color: #5a7a96;
   line-height: 1.65;
 }
 
 .inv-contact {
   font-size: 12px;
-  color: #64748b;
+  color: #5a7a96;
 }
 
 /* "INVOICE" label + meta table */
@@ -438,10 +460,11 @@
 }
 
 .inv-title {
-  font-size: 34px;
+  font-family: var(--heading-font);
+  font-size: 36px;
   font-weight: 800;
-  color: #1e40af;
-  letter-spacing: 0.06em;
+  color: var(--primary);
+  letter-spacing: 0.08em;
   margin-bottom: 14px;
   line-height: 1;
 }
@@ -458,7 +481,7 @@
 }
 
 .inv-meta-table td:first-child {
-  color: #94a3b8;
+  color: #8aabbc;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -466,14 +489,14 @@
 .inv-meta-table td:last-child {
   text-align: right;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--primary);
   white-space: nowrap;
 }
 
-/* Blue gradient divider */
+/* Brand divider */
 .inv-divider {
   height: 3px;
-  background: linear-gradient(90deg, #1e40af 0%, #3b82f6 55%, #bfdbfe 100%);
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 55%, #a8d0e8 100%);
   border-radius: 2px;
   margin-bottom: 28px;
 }
@@ -488,18 +511,20 @@
 }
 
 .inv-section-label {
+  font-family: var(--heading-font);
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #1e40af;
+  color: var(--secondary);
   margin-bottom: 7px;
 }
 
 .inv-client-name {
+  font-family: var(--heading-font);
   font-size: 15px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--primary);
   margin-bottom: 4px;
 }
 
@@ -511,16 +536,17 @@
 }
 
 .inv-table thead tr {
-  background: #1e40af;
+  background: var(--primary);
   color: white;
 }
 
 .inv-table th {
-  padding: 10px 14px;
+  font-family: var(--heading-font);
+  padding: 11px 14px;
   font-size: 10.5px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-align: left;
   white-space: nowrap;
 }
@@ -542,7 +568,7 @@
 }
 
 .inv-table .row-odd {
-  background: #f8fafc;
+  background: #EFF6FA;
 }
 
 .inv-table .text-right {
@@ -550,7 +576,7 @@
 }
 
 .inv-placeholder {
-  color: #cbd5e1;
+  color: #c8dce9;
   font-style: normal;
 }
 
@@ -577,7 +603,7 @@
 }
 
 .inv-totals td:first-child {
-  color: #94a3b8;
+  color: #8aabbc;
   font-weight: 500;
   padding-left: 0;
 }
@@ -585,25 +611,26 @@
 .inv-totals td:last-child {
   text-align: right;
   font-weight: 500;
-  color: #1e293b;
+  color: var(--primary);
   white-space: nowrap;
 }
 
 .grand-total-row td {
-  border-top: 2px solid #1e40af;
+  border-top: 2px solid var(--primary);
   padding-top: 10px;
+  font-family: var(--heading-font);
   font-size: 15px;
   font-weight: 700;
-  color: #1e40af !important;
+  color: var(--primary) !important;
 }
 
 /* Notes */
 .inv-notes {
   margin-bottom: 28px;
   padding: 14px 16px;
-  background: #f8fafc;
+  background: #EFF6FA;
   border-radius: 8px;
-  border-left: 3px solid #1e40af;
+  border-left: 3px solid var(--secondary);
 }
 
 .inv-notes p {
@@ -630,14 +657,14 @@
 }
 
 .inv-payment-table td:first-child {
-  color: #94a3b8;
+  color: #8aabbc;
   font-weight: 500;
   white-space: nowrap;
   width: 150px;
 }
 
 .inv-payment-table td:last-child {
-  color: #1e293b;
+  color: var(--primary);
   font-weight: 500;
 }
 
@@ -649,8 +676,8 @@
   right: 64px;
   text-align: center;
   font-size: 11px;
-  color: #cbd5e1;
-  border-top: 1px solid #f1f5f9;
+  color: #8aabbc;
+  border-top: 1px solid #d0e4f0;
   padding-top: 12px;
 }
 
@@ -680,7 +707,7 @@
     width: 100%;
     min-width: 0;
     border-right: none;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #d0e4f0;
     overflow-y: visible;
   }
 
